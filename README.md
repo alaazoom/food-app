@@ -1,101 +1,58 @@
-# 🍔 Food App (Firebase Powered)
+# Food delivery app, with an admin panel
 
-تطبيق طعام متكامل مبني باستخدام Firebase، يتيح للمستخدمين تصفح الأطعمة حسب التصنيفات، إضافة المنتجات إلى السلة، وإتمام الطلب بسهولة، مع لوحة تحكم خاصة بالأدمن لإدارة المنتجات.
+A Flutter food ordering app on Firebase: a customer side with categories, cart and orders, and an admin side that manages the whole catalogue from inside the same app.
 
----
+| Home | Cart |
+|---|---|
+| ![](images/finalApp/Screenshot_1769246602.png) | ![](images/finalApp/Screenshot_1769246581.png) |
 
-## 🚀 المميزات
+## Features
 
-- 📱 واجهة مستخدم بسيطة وسلسة
-- 🍕 عرض المنتجات حسب التصنيفات (Categories)
-- 🔍 تصفح الأطعمة مع تفاصيل كل منتج
-- 🛒 سلة مشتريات (Cart) لإضافة وحذف وتعديل الكميات
-- 🔥 ربط كامل مع Firebase (Realtime / Firestore)
-- 🖼️ رفع وتخزين الصور باستخدام Firebase Storage
-- 👨‍💻 لوحة تحكم للأدمن لإدارة المنتجات
-- ⚡ تحديث البيانات بشكل فوري (Real-time updates)
+- **Onboarding and auth.** Three intro pages, then sign in or sign up with email, or with a Google account.
+- **Catalogue.** Food grouped by category (burger, pizza, salad, ice cream), each item with a name, price, image and short description.
+- **Cart and orders.** Add to cart, change quantity, remove items, see the total, place the order, and follow it on the orders screen.
+- **Wallet.** A balance per user, read from the user's document in Firestore.
+- **Admin panel.** A separate area for an admin account that adds new items, edits and deletes existing ones, and manages categories. Product images are picked from the gallery and uploaded to Firebase Storage.
+- **Arabic interface** with RTL layout throughout.
 
----
+One Firestore database serves both sides, so anything the admin changes shows up in the customer app straight away.
 
-## 🧩 التقنيات المستخدمة
+## How it is built
 
-- Flutter
-- Firebase Authentication 
-- Cloud Firestore
-- Firebase Storage
-- State Management ( Bloc )
-
----
-
-## 🗂️ هيكلية المشروع
+```
 lib/
-├── models/ # نماذج البيانات (Product, Category, CartItem)
-├── screens/ # الشاشات (Home, Details, Cart, Admin)
-├── widgets/ # عناصر واجهة مكررة
-├── services/ # Firebase services
-├── providers/ # إدارة الحالة
-└── main.dart
+├── main.dart
+├── screens/
+│   ├── introPages/       # onboarding
+│   ├── singup.dart, signin.dart, ver.dart
+│   ├── home.dart, navButton.dart
+│   ├── item.dart, orderPage.dart, order.dart
+│   ├── wallet.dart, profile.dart
+│   └── admin.dart, adminhome.dart, addfood.dart
+└── widgets/              # one widget per category, plus the shared list widgets
+```
 
+Firestore collections: `all-items`, `burger`, `pizza`, `salad`, `ice-cream`, `users`, `onOrder`.
 
----
+## Stack
 
-## 🍱 مميزات التطبيق
+- Flutter and Dart
+- Firebase Auth (email and Google sign in), Cloud Firestore, Firebase Storage
+- `image_picker` for product photos
+- `curved_navigation_bar`, `awesome_dialog`, `flutter_screenutil`
 
-### 🍕 التصنيفات (Categories)
-يعرض التطبيق الأطعمة ضمن تصنيفات مثل:
-- برغر 🍔
-- بيتزا 🍕
-- مشروبات 🥤
-- حلويات 🍰
-
----
-
-### 🥗 المنتجات
-كل منتج يحتوي على:
-- الاسم
-- السعر
-- الصورة
-- وصف مختصر
-
----
-
-### 🛒 السلة (Cart)
-- إضافة منتجات إلى السلة
-- تعديل الكمية
-- حذف منتجات
-- حساب السعر الإجمالي تلقائياً
-
----
-
-## 🛠️ لوحة التحكم (Admin Panel)
-
-تم إنشاء صفحات خاصة بالأدمن وربطها بنفس قاعدة بيانات Firebase المستخدمة في التطبيق، مما يسمح بإدارة المحتوى بشكل كامل.
-
-### 👨‍💻 صلاحيات الأدمن:
-- ➕ إضافة منتجات جديدة
-- ✏️ تعديل المنتجات
-- 🗑️ حذف المنتجات
-- 📂 إدارة التصنيفات
-
-### 🔗 الربط مع Firebase:
-- Cloud Firestore لإدارة البيانات بشكل مباشر
-- Firebase Storage لرفع وتحديث الصور
-
-### ⚡ مميزات لوحة الأدمن:
-- تحديث فوري للبيانات داخل التطبيق
-- واجهة بسيطة وسهلة الاستخدام
-- نفس قاعدة البيانات بين المستخدم والأدمن لضمان التزامن
-
----
-
-## ⚙️ طريقة التشغيل
+## Running it
 
 ```bash
-git clone https://github.com/your-username/food-app.git
+git clone https://github.com/alaazoom/food-app.git
 cd food-app
 flutter pub get
 flutter run
+```
 
-👨‍💻 المطور
+The Firebase configuration files are included so the app builds as published. If you fork it, create your own Firebase project, replace `google-services.json` and `GoogleService-Info.plist`, and run `flutterfire configure`.
 
-تم تطوير هذا المشروع لأغراض التعلم وبناء تطبيقات موبايل احترافية باستخدام Flutter و Firebase.
+## Contact
+
+- Email: azooma912@gmail.com
+- LinkedIn: [alaa-azoom-062b43400](https://www.linkedin.com/in/alaa-azoom-062b43400)
