@@ -4,7 +4,7 @@ A Flutter food ordering app on Firebase: a customer side with categories, cart a
 
 | Home | Cart |
 |---|---|
-| ![](images/finalApp/Screenshot_1769246602.png) | ![](images/finalApp/Screenshot_1769246581.png) |
+| ![](images/finalApp/home.jpg) | ![](images/finalApp/cart.jpg) |
 
 ## Features
 
